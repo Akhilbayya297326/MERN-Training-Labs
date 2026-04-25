@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission | MERN Training Portfolio</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: -3rem auto 4rem;
+            padding: 0 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin: 3rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #cbd5e1;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-header span {
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 6px;
+            margin-right: 12px;
+            font-size: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Training Submission Portal</h1>
+    <p>Comprehensive record of HTML, CSS, and JavaScript implementation</p>
+</header>
+
+<div class="container">
+
+    <div class="section-header"><span>01</span> HTML & Structure</div>
+    <div class="grid">
+        <a href="basic_html.html" class="card">
+            <span class="tag" style="color: var(--danger)">Text Formatting</span>
+            <h3>HTML Semantics</h3>
+            <p>Implementation of headings, emphasis tags, superscripts, and subscripts for mathematical notation.</p>
+        </a>
+        <a href="basic_html2.html" class="card">
+            <span class="tag" style="color: var(--danger)">Media & Lists</span>
+            <h3>Document Assets</h3>
+            <p>Working with ordered/unordered lists and marquee-based media scrolling.</p>
+        </a>
+        <a href="Maparray.html" class="card">
+            <span class="tag" style="color: var(--danger)">DOM Mapping</span>
+            <h3>Dynamic List Injection</h3>
+            <p>Using JavaScript arrays to automatically generate HTML list items.</p>
+        </a>
+    </div>
+
+    <div class="section-header"><span>02</span> Interactive UI & Utility</div>
+    <div class="grid">
+        <a href="calculator.html" class="card">
+            <span class="tag" style="color: var(--primary)">Grid Layout</span>
+            <h3>Smart Calculator</h3>
+            <p>Advanced CSS Grid layout with full arithmetic logic and button interaction.</p>
+        </a>
+        <a href="lottery.html" class="card">
+            <span class="tag" style="color: var(--primary)">Game Logic</span>
+            <h3>Lottery Jackpot</h3>
+            <p>A number guessing game featuring high-end UI gradients and dynamic feedback.</p>
+        </a>
+        <a href="timer.html" class="card">
+            <span class="tag" style="color: var(--primary)">Time Methods</span>
+            <h3>Dashboard Timer</h3>
+            <p>Real-time countdown implementation using setInterval and String padding.</p>
+        </a>
+        <a href="practice4.html" class="card">
+            <span class="tag" style="color: var(--primary)">DOM Styles</span>
+            <h3>Live Text Designer</h3>
+            <p>Real-time editor for changing fonts, colors, and printing custom designs.</p>
+        </a>
+    </div>
+
+    <div class="section-header"><span>03</span> Data Processing & Logic</div>
+    <div class="grid">
+        <a href="high_scorer.html" class="card">
+            <span class="tag" style="color: var(--warning)">Object Arrays</span>
+            <h3>Student Performance</h3>
+            <p>Algorithm to process student objects and identify the top scorer using averages.</p>
+        </a>
+        <a href="mean_meadian.html" class="card">
+            <span class="tag" style="color: var(--warning)">Math Lab</span>
+            <h3>Statistical Calc</h3>
+            <p>Calculating Mean and Median from user input strings using array sorting.</p>
+        </a>
+        <a href="register.html" class="card">
+            <span class="tag" style="color: var(--warning)">CRUD</span>
+            <h3>User Registration</h3>
+            <p>Functional Create, Read, Update, and Delete (CRUD) system with table rendering.</p>
+        </a>
+        <a href="isoceles_triangle_base.html" class="card">
+            <span class="tag" style="color: var(--warning)">Algorithms</span>
+            <h3>Geometric Square Fit</h3>
+            <p>Mathematical logic to calculate how many 2x2 squares fit into an isosceles triangle base.</p>
+        </a>
+    </div>
+
+    <div class="section-header"><span>04</span> JS Methods & Execution</div>
+    <div class="grid">
+        <a href="array_manipulators.html" class="card">
+            <span class="tag" style="color: var(--success)">Functional</span>
+            <h3>Array Manipulators</h3>
+            <p>Deep dive into .map(), .filter(), .reduce(), and .reduceRight() methods.</p>
+        </a>
+        <a href="anonymous_func.html" class="card">
+            <span class="tag" style="color: var(--success)">ES6 Features</span>
+            <h3>Anonymous & Arrow</h3>
+            <p>Demonstrating scope, arrow function syntax, and asynchronous execution.</p>
+        </a>
+        <a href="practice3 (2).html" class="card">
+            <span class="tag" style="color: var(--success)">Recursion</span>
+            <h3>Dynamic Table Sum</h3>
+            <p>Using recursive functions to calculate natural number sums and rendering dynamic tables.</p>
+        </a>
+        <a href="practice_test.html" class="card">
+            <span class="tag" style="color: var(--success)">Lifecycle</span>
+            <h3>Execution Order</h3>
+            <p>Lab testing the sequence of function calls and inner-HTML updates.</p>
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <p>Final Training Submission | Done by B.AKHIL 23KD1A0514; 2026</p>
+</footer>
+
+</body>
+</html>

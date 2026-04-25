@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Filter</title>
+</head>
+<body>
+<div style="background: #eee; padding: 10px; margin-bottom: 20px;">
+    <button onclick="location.href='index.html'">← Go Back to Home</button>
+</div>
+    <h2>Filtered Ages (>= 18)</h2>
+    <p id="original"></p>
+    <p id="filtered"></p>
+
+    <script>
+        const ages = [12, 18, 25, 10, 50, 17, 19, 5];
+        const adults = ages.filter(age => age >= 18);
+        document.getElementById("original").innerText = "Original: " + ages.join(", ");
+        document.getElementById("filtered").innerText = "Filtered (18+): " + adults.join(", ");
+        console.log(adults);
+    </script>
+</body>
+</html>

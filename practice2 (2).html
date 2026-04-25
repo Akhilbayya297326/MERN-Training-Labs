@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+</head>
+<body>
+    <script>
+        let arr = [175, 50, 25];
+        function subofArray(total, num) {
+            return total - num;
+        }
+        function myCampus(item) {
+            console.log(arr.reduce(subofArray)); 
+             console.log(arr.reduce(subofArray,500)); 
+             console.log(arr.reduceRight(subofArray)); 
+        }
+
+        myCampus();
+
+        const A=[-2,10,-3,-1,20,50];
+        const res = A.filter(x=>x>0).reduce((a,b)=>a-b);
+        console.log(res);
+    </script>
+</body>
+</html>

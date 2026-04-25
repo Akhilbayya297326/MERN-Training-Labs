@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>find mean and median</h3>
+    <input type="text" id="inputArray">
+    <button onclick="calculate()">Calculate</button>
+    <p>Mean: <span id="mean"></span></p>
+    <p>Median: <span id="median"></span></p>
+
+    <script>
+        function calculate() {
+            let arr = document.getElementById('inputArray').value
+                .split(',').map(Number).sort((a, b) => a - b);
+            
+            let sum = arr.reduce((a, b) => a + b, 0);
+            let mean = sum / arr.length;
+
+            let mid = Math.floor(arr.length / 2);
+            let median = arr.length % 2 !== 0 
+                ? arr[mid] 
+                : (arr[mid - 1] + arr[mid]) / 2;
+
+            document.getElementById('mean').innerText = mean.toFixed(2);
+            document.getElementById('median').innerText = median.toFixed(2);
+        }
+    </script>
+</body>
+</html>

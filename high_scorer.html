@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>Student Results</h3>
+    <div id="res"></div>
+
+    <script>
+        const students = [
+            { name: "Akhil", scores: [90, 85, 90] },
+            { name: "Monish", scores: [95, 92, 88] },
+            { name: "Manoj", scores: [70, 80, 75] },
+            { name: "Chandra", scores: [98, 95, 99] }
+        ];
+        let topStudent = { name: "", avg: 0 };
+        let output = "";
+
+        students.forEach(s => {
+            const sum = s.scores.reduce((a, b) => a + b, 0);
+            const avg = sum / s.scores.length;
+
+            output += `<p>${s.name}: Average Score = ${avg.toFixed(2)}</p>`;
+             
+            if (avg > topStudent.avg) {
+                topStudent = { name: s.name, avg: avg };
+            }
+        });
+        output += `<h4>Top Scorer: ${topStudent.name} with an average of ${topStudent.avg.toFixed(2)}</h4>`;
+        document.getElementById('res').innerHTML = output;
+            </script>
+            </body>
+            </html>

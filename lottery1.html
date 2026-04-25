@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { 
+            text-align: center; 
+            font-family: sans-serif; 
+            padding-top: 100px; 
+            background: #000000; 
+            color: #ff0066;
+        }
+        input { 
+            padding: 8px; 
+            border: 1px solid #0040ff; 
+            border-radius: 4px; 
+            width: 60px; 
+        }
+        button { 
+            padding: 8px 15px; 
+            background: #00fa08; 
+            color: white; 
+            border: none; 
+            border-radius: 4px; 
+            cursor: pointer; 
+        }
+        button:hover { background: #45a049; }
+        #p { font-weight: bold; color: #0080ff; }
+        #h { color: #00eeff; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Lottery (1-20)</h2>
+    <p id="p">Prize: $250</p>
+    <input type="number" id="i" min="1" max="20" placeholder="0">
+    <button onclick="check()">Guess</button>
+    <p id="h">Good Luck!</p>
+
+    <script>
+        let target = Math.floor(Math.random() * 20) + 1;
+        let tries = 0;
+
+        function check() {
+            let val = +document.getElementById('i').value;
+            if (!val) return;
+            tries++;
+            
+            let prize = Math.max(0, 250 - (tries - 1) * 50);
+            let h = document.getElementById('h');
+            let p = document.getElementById('p');
+
+            if (val === target) {
+                alert(`Winner! You got $${prize}`);
+                location.reload();
+            } else {
+                h.innerText = val < target ? "Too Small!" : "Too Big!";
+                p.innerText = `Prize: $${Math.max(0, 250 - tries * 50)}`;
+            }
+        }
+    </script>
+</body>
+</html>

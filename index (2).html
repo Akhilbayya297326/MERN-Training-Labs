@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Practice Dashboard</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            color: #7f8c8d;
+        }
+
+        /* Dashboard Grid */
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Tool Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 280px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #3498db;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Categories icons (Simulated with simple shapes) */
+        .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>JavaScript Project Hub</h1>
+        <p>A collection of useful logic and calculation tools.</p>
+    </header>
+
+    <main class="dashboard">
+        
+        <div class="card">
+            <div class="icon">⏱️</div>
+            <h3>Countdown Timer</h3>
+            <p>A functional 10-minute timer with start and stop controls.</p>
+            <a href="timer.html" class="btn">Open Timer</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎓</div>
+            <h3>High Scorer</h3>
+            <p>Calculates student averages and determines the top performer.</p>
+            <a href="high_scorer.html" class="btn">View Scores</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">👥</div>
+            <h3>Age Gap Calc</h3>
+            <p>Parses a data string to find the oldest and youngest individuals.</p>
+            <a href="ageques.html" class="btn">Calculate Gap</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">📊</div>
+            <h3>Mean & Median</h3>
+            <p>Input a custom list of numbers to find statistical averages.</p>
+            <a href="mean_meadian.html" class="btn">Compute Stats</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">➕</div>
+            <h3>Positive Filter</h3>
+            <p>Filters out negative numbers and calculates the total sum.</p>
+            <a href="positivefilter.html" class="btn">Filter Array</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🍎</div>
+            <h3>Fruit List</h3>
+            <p>Demonstrates the use of .map() to render list items dynamically.</p>
+            <a href="Maparray.html" class="btn">View List</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">📝</div>
+            <h3>JS Lab 1</h3>
+            <p>Testing find() logic and basic function validations.</p>
+            <a href="practice.html" class="btn">Run Test</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧪</div>
+            <h3>JS Lab 2</h3>
+            <p>Array reduce and reduceRight operations console tests.</p>
+            <a href="practice2.html" class="btn">Explore Logic</a>
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<div style="background: #eee; padding: 10px; margin-bottom: 20px;">
+    <button onclick="location.href='index4.html'">← Go Back to Home</button>
+</div>
+    <script>
+        const nums = [1, 2, 3, 4];
+        nums.push(5);
+
+        const doubled = nums.map(n => n * 2);
+        const evens = nums.filter(n => n % 2 === 0);
+        const sum = nums.reduce((acc, n) => acc + n, 0);
+        const diff = nums.reduceRight((acc, n) => acc - n);
+
+        nums.forEach(n => console.log("forEach:", n));
+
+        for (let v of nums) console.log("for...of:", v);
+        for (let i in nums) console.log("for...in index:", i);
+
+        console.log("Original:", nums);
+        console.log("Mapped:", doubled);
+        console.log("Filtered:", evens);
+        console.log("Reduced Sum:", sum);
+        console.log("ReduceRight Diff:", diff);
+
+        const wishMe = (name, callback, greet = "Hello") => {
+            console.log(`${greet} ${name}`);
+            callback();
+        };
+        setTimeout(() => wishMe("User", () => console.log("Done")), 2000);
+
+        let c = 0;
+        const t = setInterval(() => {
+            console.log("Tick", ++c);
+            if(c === 3) clearInterval(t);
+        }, 1000);
+    </script>
+</body>
+</html>

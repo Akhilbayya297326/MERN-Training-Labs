@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Positive Elements & Sum</h2>
+  <p id="positives"></p>
+  <p id="total"></p>
+
+  <script>
+    const arr = [10, -5, 20, -15, 30, -2, 5];
+    const positives = arr.filter(num => num > 0);
+    const sum = positives.reduce((acc, num) => acc + num, 0);
+    document.getElementById("positives").innerText = "Positive" + positives.join(", ");
+    document.getElementById("total").innerText = "Sum" + sum;
+  </script>
+</body>
+</html>  

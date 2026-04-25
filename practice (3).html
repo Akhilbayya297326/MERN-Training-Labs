@@ -1,0 +1,30 @@
+ <!DOCTYPE html>
+<html lang="en">
+<body style="text-align:center; font-family:sans-serif; padding-top:50px; background:#f4f4f4;">
+
+    <h3>Date Matcher</h3>
+    <input type="date" id="a">
+    <input type="date" id="b">
+    <button onclick="match()">Check</button>
+    <p id="r"></p>
+
+    <script>
+        const pos = ["Perfect Match!", "Destiny!", "Soulmates!"];
+        const neg = ["No Match.", "Try Again.", "Not Meant to Be."];
+
+        function match() {
+            let d1 = document.getElementById('a').value;
+            let d2 = document.getElementById('b').value;
+            if (!d1 || !d2) return alert("Select both dates");
+
+            let win = d1 === d2;
+            let arr = win ? pos : neg;
+            let msg = arr[Math.floor(Math.random() * arr.length)];
+            
+            document.getElementById('r').innerText = msg;
+            document.getElementById('r').style.color = win ? "green" : "red";
+            alert((win ? "Positive: " : "Negative: ") + msg);
+        }
+    </script>
+</body>
+</html>

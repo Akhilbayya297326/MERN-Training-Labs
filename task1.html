@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<div style="background: #eee; padding: 10px; margin-bottom: 20px;">
+    <button onclick="location.href='index.html'">← Go Back to Home</button>
+</div>
+    <button onclick="run()">Start</button>
+    <h3 id="res"></h3>
+
+    <script>
+        const run = () => {
+            const input = prompt("Numbers:", "10 20 30");
+            if (!input) return;
+
+            const calc = (arr, cb) => arr.map(cb);
+            const res = calc(input.split(" ").map(Number), n => n + n + 2);
+            
+            document.getElementById('res').innerText = `Output: [${res}]`;
+            console.log(res);
+        };
+    </script>
+</body>
+</html>

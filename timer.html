@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Timer</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; }
+        #timer { font-size: 48px; font-weight: bold; margin: 20px; }
+        button { font-size: 18px; padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="timer">00:10:00</div>
+    <button onclick="startTimer()">Start</button>
+    <button onclick="stopTimer()">Stop</button>
+    <script>
+        let timer;
+        let timeLeft = 600;
+        const display = document.getElementById('timer');
+
+        function updateDisplay() {
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            let hrs = Math.floor(minutes / 60);
+            minutes = minutes % 60;
+            
+            display.innerHTML = 
+                String(hrs).padStart(2, '0') + ":" + 
+                String(minutes).padStart(2, '0') + ":" + 
+                String(seconds).padStart(2, '0');
+        }
+        function startTimer() {
+            if (!timer) {
+                timer = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateDisplay();
+                    } else {
+                        clearInterval(timer);
+                        alert("Time's up!");
+                        timer = null;
+                    }
+                }, 1000);
+            }
+        }
+        function stopTimer() {
+            clearInterval(timer);
+            timer = null;
+        }
+        updateDisplay();
+    </script>
+</body>
+</html>

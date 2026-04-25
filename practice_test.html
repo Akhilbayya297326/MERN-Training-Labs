@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div style="background: #eee; padding: 10px; margin-bottom: 20px;">
+    <button onclick="location.href='index4.html'">← Go Back to Home</button>
+</div>
+    <div id="demo"></div>
+    
+</body>
+<script>
+    let out=document.getElementById("demo");
+    function a(){
+        out.innerHTML+="<br>t2 started";
+        out.innerHTML+="<br>t2 fineshed";
+    }
+    function b(){
+        out.innerHTML+="<br>t1 started";
+        a();
+        out.innerHTML+="<br>t1 fineshed";
+    }
+    b();
+</script>
+</html>

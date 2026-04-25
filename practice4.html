@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Designer & Printer</title>
+    <style>
+        body { 
+            text-align: center; 
+            padding: 50px; 
+            transition: background-color 0.3s;
+            font-family: sans-serif;
+        }
+        .controls {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            display: inline-block;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        input, select, button { margin: 8px; padding: 5px; cursor: pointer; }
+        #display { margin-top: 60px; font-size: 50px; }
+
+        @media print {
+            .controls { display: none; }
+            body { padding: 0; }
+        }
+    </style>
+</head>
+<body id="mainBody">
+<div style="background: #eee; padding: 10px; margin-bottom: 20px;">
+    <button onclick="location.href='index4.html'">← Go Back to Home</button>
+</div>
+    <div class="controls">
+        <h3>Text editor
+        </h3>
+        
+        <input type="text" id="textInput" placeholder="Type something..." oninput="updateStyle()">
+        <br>
+
+        <label>Text:</label> <input type="color" id="textColor" oninput="updateStyle()">
+        <label>BG:</label> <input type="color" id="bgColor" value="#ffffff" oninput="updateStyle()">
+        <br>
+
+        <select id="fontType" onchange="updateStyle()">
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Courier New">Courier</option>
+            <option value="Impact">Impact</option>
+        </select>
+        
+        <label><input type="checkbox" id="isBold" onchange="updateStyle()"> Bold</label>
+        <label><input type="checkbox" id="isItalic" onchange="updateStyle()"> Italic</label>
+        
+        <br><br>
+        <button onclick="window.print()" style="background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px;">
+            Print Design 
+        </button>
+    </div>
+
+    <div id="display">Manoj is a good boy.
+    </div>
+    <script>
+        function updateStyle() {
+            const display = document.getElementById('display');
+            const textVal = document.getElementById('textInput').value;
+            
+            display.innerText = textVal || "Preview Text";
+            display.style.color = document.getElementById('textColor').value;
+            document.getElementById('mainBody').style.backgroundColor = document.getElementById('bgColor').value;
+            display.style.fontFamily = document.getElementById('fontType').value;
+            display.style.fontWeight = document.getElementById('isBold').checked ? "bold" : "normal";
+            display.style.fontStyle = document.getElementById('isItalic').checked ? "italic" : "normal";
+        }
+    </script>
+</body>
+</html>

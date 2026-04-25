@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice</title>
+</head>
+<body>
+<div style="background: #eee; padding: 10px; margin-bottom: 20px;">
+    <button onclick="location.href='index4.html'">← Go Back to Home</button>
+</div>
+    <p id="output"></p>
+    <button onclick="stopTimer()">Stop Counter</button>
+
+    <script>
+      
+        let greet = function() {
+            console.log('Have a good Day..!!');
+        };
+        const welcome = (name = "Guest") => {
+            console.log(`Welcome, ${name}!`);
+        };
+        const repeatAction = (action, times = 3) => {
+            console.log(`Performing ${action} ${times} times.`);
+        };
+        greet();
+        welcome();            
+        welcome("Manoj");     
+        repeatAction("Jump"); 
+        setTimeout(() => {
+            console.log("--- 2 Seconds Passed ---");
+            greet();
+        }, 2000);
+
+        let count = 0;
+        const myInterval = setInterval(() => {
+            count++;
+            console.log(`Interval count: ${count}`);
+            document.getElementById('output').innerText = `Interval running: ${count}`;
+        }, 1000);
+
+        function stopTimer() {
+            clearInterval(myInterval);
+            console.log("Interval Stopped.");
+            document.getElementById('output').innerText = "Interval Stopped.";
+        }
+    </script>
+
+</body>
+</html>

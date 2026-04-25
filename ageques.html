@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Gap Calculator</title>
+</head>
+<body>
+    <h3>Results</h3>
+    <div id="output"></div>
+    <script>
+        const dataString = '"akhil",age:20, "Manoj kumar",age:35, "Anudeep",age:15, "Monish",age:42';
+        function calculate() {
+            const display = document.getElementById('output');
+            const ageMatches = dataString.match(/\d+/g);
+
+            if (ageMatches) {
+                const ages = ageMatches.map(Number);
+                const oldest = Math.max(...ages);
+                const youngest = Math.min(...ages);
+                const difference = oldest - youngest;
+
+                display.innerHTML = `
+                    <p>Input: ${dataString}</p>
+                    <p>Oldest: ${oldest}</p>
+                    <p>Youngest: ${youngest}</p>
+                    <p>Difference: ${difference}</p>
+                `;
+            }
+        }
+        calculate();
+    </script>
+</body>
+</html>

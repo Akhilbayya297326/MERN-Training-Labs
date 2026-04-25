@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <input id="in" value="coding is fun">
+    <button onclick="run()">Run Logic</button>
+    <pre id="out"></pre>
+
+    <script>
+        const run = () => {
+            const val = document.getElementById('in').value;
+            const sorted = val.split(' ').sort((a,b) => a.localeCompare(b)).join(' -> ');
+
+            const obj = { original: val, sorted, status: 'active' };
+            obj.timestamp = new Date().toLocaleTimeString();
+            delete obj.status;
+
+            document.getElementById('out').innerText = 
+                `String: ${sorted}\nObject: ${JSON.stringify(obj, null, 2)}`;
+        };
+    </script>
+</body>
+</html>

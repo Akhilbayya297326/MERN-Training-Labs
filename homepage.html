@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERN Day 2 - Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; margin: 0; padding-top: 80px; text-align: center; }
+        
+        /* Navbar Styling */
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+        .navbar a:hover { color: #3498db; }
+
+        .grid-container { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            max-width: 1100px; 
+            margin: 40px auto; 
+            padding: 0 20px; 
+        }
+
+        .card { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+            transition: 0.2s; 
+            text-decoration: none; 
+            color: inherit; 
+            display: block; 
+            border-top: 5px solid #3498db; 
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.15); }
+        h1 { color: #2c3e50; margin-bottom: 5px; }
+        .subtitle { color: #7f8c8d; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <span>MERN Stack Day 2</span>
+        <a href="index.html">Home</a>
+        <a href="calculator.html">Calc</a>
+        <a href="lottery.html">Lottery</a>
+        <a href="date_matcher.html">Matcher</a>
+        <a href="alert_confirm_prompt.html">Dialogs</a>
+    </nav>
+
+    <h1>My JavaScript Project Hub</h1>
+    <p class="subtitle">MERN Stack Basics: Day 2 Project Portfolio</p>
+
+    <div class="grid-container">
+        <a href="alert_confirm_prompt.html" class="card" style="border-top-color: #1abc9c;">
+            <h3>JS Dialogs</h3>
+            <p style="font-size: 0.85rem; color: #666;">Alert, Confirm, and Prompt popups</p>
+        </a>
+
+        <a href="calculator.html" class="card" style="border-top-color: #e74c3c;">
+            <h3>Calculator</h3>
+            <p style="font-size: 0.85rem; color: #666;">Grid-based arithmetic tool</p>
+        </a>
+
+        <a href="lottery.html" class="card" style="border-top-color: #f1c40f;">
+            <h3>Lottery</h3>
+            <p style="font-size: 0.85rem; color: #666;">Random number guessing game</p>
+        </a>
+
+        <a href="date_matcher.html" class="card" style="border-top-color: #9b59b6;">
+            <h3>Matcher</h3>
+            <p style="font-size: 0.85rem; color: #666;">Birthday compatibility checker</p>
+        </a>
+
+        <a href="practice3.html" class="card" style="border-top-color: #2ecc71;">
+            <h3>Table Sum</h3>
+            <p style="font-size: 0.85rem; color: #666;">Dynamic rows & recursive math</p>
+        </a>
+
+        <a href="isoceles_triangle_base.html" class="card" style="border-top-color: #e67e22;">
+            <h3>Triangle</h3>
+            <p style="font-size: 0.85rem; color: #666;">Geometry & square-fit logic</p>
+        </a>
+    </div>
+
+</body>
+</html>

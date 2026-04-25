@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation Demo</title>
+    <style>
+        #container { border: 2px solid #ccc; padding: 20px; margin-top: 10px; }
+        .highlight { color: blue; font-weight: bold; }
+        img { width: 200px; display: block; margin: 10px 0; }
+    </style>
+</head>
+<body>
+<div style="background: #eee; padding: 10px; margin-bottom: 20px;">
+    <button onclick="location.href='index.html'">← Go Back to Home</button>
+</div>
+    <h1 id="main-title">Original Title</h1>
+    <p class="description">This is a paragraph with a class.</p>
+    <p>chandra is a bad boy.</p>
+    
+    <div id="container">
+        <img id="myImage" src="image.jpg" alt="Original Image" >
+    </div>
+
+    <button onclick="manipulateDOM()">Run DOM Changes</button>
+
+    <script>
+        function manipulateDOM() {
+            const title = document.getElementById("main-title");
+            const descs = document.getElementsByClassName("description");
+            const paras = document.getElementsByTagName("p");
+            const firstPara = document.querySelector("p");
+            const allParas = document.querySelectorAll("p");
+
+            title.innerHTML = "<em>Title Changed!</em>";
+            descs[0].textContent = "Description updated via class name.";
+
+            const image = document.getElementById("myImage");
+            image.setAttribute("src", "image2.png");
+            image.alt = "New Image Description";
+
+            title.style.color = "darkgreen";
+            title.style.backgroundColor = "#f0f0f0";
+            
+            firstPara.classList.add("highlight");
+
+            const newDiv = document.createElement("div");
+            newDiv.innerHTML = "<strong>New dynamically added element!</strong>";
+            newDiv.style.marginTop = "10px";
+            newDiv.style.color = "red";
+
+            const container = document.getElementById("container");
+            container.appendChild(newDiv);
+
+          let element = document.getElementById("main-title");
+          element.remove();
+        }
+    </script>
+</body>
+</html>

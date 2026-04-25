@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* General layout */
+        body { 
+            text-align: center; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            padding-top: 80px; 
+            background: #f0f2f5; 
+            color: #444;
+            margin: 0;
+        }
+
+        /* Container card */
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: inline-block;
+            min-width: 320px;
+        }
+
+        h3 { margin-bottom: 25px; color: #1a1a1a; }
+
+        /* Input styling */
+        input[type="date"] {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="date"]:focus {
+            border-color: #007bff;
+        }
+
+        /* Button styling */
+        button {
+            padding: 10px 25px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover { background: #0056b3; }
+        button:active { transform: scale(0.98); }
+
+        /* Result text styling */
+        #r { 
+            margin-top: 25px; 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            min-height: 1.5em; /* Prevents layout jump */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h3>Date Matcher</h3>
+        <input type="date" id="a">
+        <input type="date" id="b">
+        <br><br>
+        <button onclick="match()">Check Compatibility</button>
+        <p id="r"></p>
+    </div>
+
+    <script>
+        const pos = ["Perfect Match!", "Destiny!", "Soulmates!"];
+        const neg = ["No Match.", "Try Again.", "Not Meant to Be."];
+
+        function match() {
+            let d1 = document.getElementById('a').value;
+            let d2 = document.getElementById('b').value;
+            if (!d1 || !d2) return alert("Select both dates");
+
+            let win = d1 === d2;
+            let arr = win ? pos : neg;
+            let msg = arr[Math.floor(Math.random() * arr.length)];
+            
+            document.getElementById('r').innerText = msg;
+            document.getElementById('r').style.color = win ? "#28a745" : "#dc3545";
+            alert((win ? "Positive: " : "Negative: ") + msg);
+        }
+    </script>
+</body>
+</html>

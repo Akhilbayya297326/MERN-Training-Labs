@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<body bgcolor="lightyellow">
+    <h2>Registration</h2>
+    <form id="regForm">
+        <input type="text" id="fullname" placeholder="Full Name">
+        <input type="text" id="username" placeholder="Username">
+        <input type="email" id="email" placeholder="Email">
+        <input type="date" id="dob">
+        <input type="button" value="Add User" onclick="saveUser()">
+    </form>
+
+    <table border="1" style="margin-top:20px; width:100%">
+        <thead>
+            <tr><th>Name</th><th>User</th><th>Email</th><th>DOB</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="userTable"></tbody>
+    </table>
+
+    <script>
+        let usersArray = [];
+        let editIndex = -1;
+
+        function saveUser() {
+            const user = {
+                fullname: document.getElementById('fullname').value,
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                dob: document.getElementById('dob').value
+            };
+
+            if (editIndex === -1) usersArray.push(user);
+            else { usersArray[editIndex] = user; editIndex = -1; }
+            
+            document.getElementById('regForm').reset();
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('userTable');
+            tbody.innerHTML = usersArray.map((u, i) => `
+                <tr>
+                    <td>${u.fullname}</td><td>${u.username}</td><td>${u.email}</td><td>${u.dob}</td>
+                    <td>
+                        <button onclick="editUser(${i})">Edit</button>
+                        <button onclick="deleteUser(${i})">Delete</button>
+                    </td>
+                </tr>`).join('');
+        }
+
+        function deleteUser(i) {
+            usersArray.splice(i, 1);
+            renderTable();
+        }
+
+        function editUser(i) {
+            const u = usersArray[i];
+            document.getElementById('fullname').value = u.fullname;
+            document.getElementById('username').value = u.username;
+            document.getElementById('email').value = u.email;
+            document.getElementById('dob').value = u.dob;
+            editIndex = i;
+        }
+    </script>
+</body>
+</html>

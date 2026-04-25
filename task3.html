@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <h3 id="out"></h3>
+    <script>
+        const data = ['rohan', '45', 'apple', '12', '30', 'zara', '5'];
+
+        const getSortedNums = (arr) => {
+            return arr
+                .filter(item => !isNaN(item)) 
+                .map(Number)      
+                .sort((a, b) => a - b);  
+        };
+
+        const result = getSortedNums(data);
+        
+        document.getElementById('out').innerText = `Sorted Numbers: [${result}]`;
+        console.log(result);
+    </script>
+</body>
+</html>

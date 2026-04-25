@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function testFunction(){
+            var l = document.getElementById("ip").value.split(" ");
+            console.log(l);
+            console.log(l.find(checkAge));
+            document.getElementById("op").innerHTML = l.find(checkAge);
+        }
+        function checkAge(age) {
+            return age >= 18;
+        }
+        console.log(checkAge(20));
+        console.log(checkAge(15));
+        console.log(checkAge(18));
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottery Number Guessing Game</title>
+    <style>
+        /* CSS Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .game-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #4a148c;
+            font-size: 24px;
+        }
+
+        .prize-box {
+            background: #fff3e0;
+            border: 2px dashed #ff9800;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        #prizeDisplay {
+            font-size: 22px;
+            font-weight: bold;
+            color: #e65100;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            width: 80px;
+            padding: 12px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #764ba2;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            transition: transform 0.1s;
+        }
+
+        #checkBtn {
+            background-color: #4caf50;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        #checkBtn:hover { background-color: #43a047; }
+        #checkBtn:active { transform: scale(0.98); }
+
+        #resetBtn {
+            background-color: #f44336;
+            color: white;
+            display: none;
+        }
+
+        .hint-text {
+            margin-top: 20px;
+            font-weight: 600;
+            min-height: 24px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <h1>🎰 Lottery Game</h1>
+        <p>Guess a number between <strong>1 and 20</strong></p>
+        
+        <div class="prize-box">
+            <p style="margin:0; font-size: 12px; color: #666;">POTENTIAL PRIZE</p>
+            <p id="prizeDisplay">$250</p>
+        </div>
+
+        <input type="number" id="userGuess" placeholder="0" min="1" max="20">
+        
+        <button id="checkBtn">Submit Guess</button>
+        <button id="resetBtn">Play Again</button>
+        
+        <p id="hint" class="hint-text">Can you win the jackpot?</p>
+    </div>
+
+    <script>
+        // JavaScript Logic
+        let randomNumber = Math.floor(Math.random() * 20) + 1;
+        let attempts = 0;
+        const startPrize = 250;
+        const reduction = 50;
+
+        const guessInput = document.getElementById('userGuess');
+        const checkBtn = document.getElementById('checkBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const hintText = document.getElementById('hint');
+        const prizeText = document.getElementById('prizeDisplay');
+
+        function updatePrizeUI() {
+            // Logic: 1st try = 250, 2nd = 200, 3rd = 150...
+            let currentPotential = Math.max(0, startPrize - (attempts * reduction));
+            prizeText.innerText = `$${currentPotential}`;
+        }
+
+        checkBtn.addEventListener('click', () => {
+            const userGuess = parseInt(guessInput.value);
+
+            // Validation
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 20) {
+                hintText.innerText = "❌ Enter a number (1-20)";
+                hintText.style.color = "red";
+                return;
+            }
+
+            attempts++;
+
+            if (userGuess === randomNumber) {
+                // Calculate final prize based on attempts
+                // If attempts = 1, prize = 250
+                // If attempts = 2, prize = 200
+                let finalPrize = Math.max(0, startPrize - (attempts - 1) * reduction);
+                
+                alert(`CONGRATULATIONS! \nNumber: ${randomNumber} \nAttempts: ${attempts} \nYou won: $${finalPrize}`);
+                
+                hintText.innerText = `Winner! You got $${finalPrize}`;
+                hintText.style.color = "#4caf50";
+                endGame();
+            } else {
+                hintText.style.color = "#555";
+                if (userGuess < randomNumber) {
+                    hintText.innerText = "📉 Too small! Try a bigger number.";
+                } else {
+                    hintText.innerText = "📈 Too big! Try a smaller number.";
+                }
+                updatePrizeUI();
+            }
+
+            guessInput.value = '';
+            guessInput.focus();
+        });
+
+        function endGame() {
+            checkBtn.style.display = "none";
+            guessInput.disabled = true;
+            resetBtn.style.display = "block";
+            prizeText.innerText = "WINNER!";
+        }
+
+        resetBtn.addEventListener('click', () => {
+            // Reset game state
+            randomNumber = Math.floor(Math.random() * 20) + 1;
+            attempts = 0;
+            guessInput.disabled = false;
+            guessInput.value = '';
+            checkBtn.style.display = "block";
+            resetBtn.style.display = "none";
+            hintText.innerText = "Can you win the jackpot?";
+            prizeText.innerText = "$250";
+        });
+    </script>
+
+</body>
+</html>
